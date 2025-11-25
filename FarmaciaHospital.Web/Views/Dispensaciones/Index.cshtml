@@ -1,0 +1,35 @@
+@model X.PagedList.IPagedList<FarmaciaHospital.Web.Models.Dto.DispensacionDto>
+@using X.PagedList.Mvc.Core
+
+@{
+    ViewData["Title"] = "Historial de Dispensaciones";
+}
+
+<h1>@ViewData["Title"]</h1>
+<p>Aquí se muestran todas las dispensaciones registradas en el sistema.</p>
+
+<table class="table table-striped table-hover mt-4">
+    <thead class="table-dark">
+        <tr>
+            <th>ID de Dispensación</th>
+            <th>Fecha y Hora (Local)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.DispensacionId</td>
+                <td>@item.FechaDispensacion.ToLocalTime().ToString("dd/MM/yyyy hh:mm tt")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<hr />
+
+@Html.PagedListPager(Model, page => Url.Action("Index", new { page }), new PagedListRenderOptions
+{
+    LiElementClasses = new[] { "page-item" },
+    PageClasses = new[] { "page-link" }
+})

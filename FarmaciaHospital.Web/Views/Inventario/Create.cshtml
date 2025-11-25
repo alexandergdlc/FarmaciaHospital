@@ -1,0 +1,42 @@
+@model FarmaciaHospital.Web.Models.Dto.IngresoLoteDto
+@{
+    ViewData["Title"] = "Ingreso de Inventario";
+}
+<div class="container mt-4">
+    <h2>Ingreso de Inventario</h2>
+    <hr />
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+    <form asp-action="Create" method="post" class="row g-3">
+        <div class="col-md-6">
+            <label asp-for="ProductoId" class="form-label"></label>
+            <select asp-for="ProductoId" class="form-select" asp-items="ViewBag.Productos">
+                <option value="">-- Seleccione --</option>
+            </select>
+            <span asp-validation-for="ProductoId" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="NumeroLote" class="form-label"></label>
+            <input asp-for="NumeroLote" class="form-control" />
+            <span asp-validation-for="NumeroLote" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="FechaVencimiento" class="form-label"></label>
+            <input asp-for="FechaVencimiento" class="form-control" type="date" />
+            <span asp-validation-for="FechaVencimiento" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="CantidadIngresada" class="form-label"></label>
+            <input asp-for="CantidadIngresada" class="form-control" />
+            <span asp-validation-for="CantidadIngresada" class="text-danger"></span>
+        </div>
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary">Registrar</button>
+        </div>
+    </form>
+</div>
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+}

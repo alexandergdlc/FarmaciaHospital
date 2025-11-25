@@ -1,0 +1,52 @@
+@using X.PagedList
+@using X.PagedList.Mvc.Core
+@model IPagedList<FarmaciaHospital.Web.Models.Dto.PacienteDto>
+@{
+    ViewData["Title"] = "Pacientes";
+}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Pacientes</h2>
+        <a asp-action="Create" class="btn btn-primary">Nuevo</a>
+    </div>
+
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-auto">
+            <input type="text" name="q" value="@ViewBag.Query" class="form-control" placeholder="Buscar..." />
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-outline-secondary">Buscar</button>
+        </div>
+    </form>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>N° Historia</th>
+                <th>Nombres</th>
+                <th>Apellidos</th>
+                <th>Tipo Seguro</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.NroHistoriaClinica</td>
+                <td>@item.Nombres</td>
+                <td>@item.Apellidos</td>
+                <td>@item.TipoSeguro</td>
+                <td class="text-end">
+                    <a asp-action="Edit" asp-route-id="@item.PacienteId" class="btn btn-sm btn-warning">Editar</a>
+                    <a asp-action="Delete" asp-route-id="@item.PacienteId" class="btn btn-sm btn-danger">Eliminar</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+
+    <div class="d-flex justify-content-center">
+        @Html.PagedListPager(Model, page => Url.Action("Index", new { page, q = ViewBag.Query }))
+    </div>
+</div>

@@ -1,0 +1,56 @@
+@model FarmaciaHospital.Web.Models.Dto.ProductoDto
+@{
+    ViewData["Title"] = "Crear Producto";
+}
+<div class="container mt-4">
+    <h2>Crear Producto</h2>
+    <hr />
+    <form asp-action="Create" method="post" class="row g-3">
+        <div class="col-md-4">
+            <label asp-for="CodigoInterno" class="form-label"></label>
+            <input asp-for="CodigoInterno" class="form-control" />
+            <span asp-validation-for="CodigoInterno" class="text-danger"></span>
+        </div>
+        <div class="col-md-8">
+            <label asp-for="NombreGenerico" class="form-label"></label>
+            <input asp-for="NombreGenerico" class="form-control" />
+            <span asp-validation-for="NombreGenerico" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="NombreComercial" class="form-label"></label>
+            <input asp-for="NombreComercial" class="form-control" />
+            <span asp-validation-for="NombreComercial" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="FormaFarmaceutica" class="form-label"></label>
+            <input asp-for="FormaFarmaceutica" class="form-control" />
+            <span asp-validation-for="FormaFarmaceutica" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Concentracion" class="form-label"></label>
+            <input asp-for="Concentracion" class="form-control" />
+            <span asp-validation-for="Concentracion" class="text-danger"></span>
+        </div>
+        <div class="col-md-3">
+            <label asp-for="Stock" class="form-label"></label>
+            <input asp-for="Stock" class="form-control" />
+            <span asp-validation-for="Stock" class="text-danger"></span>
+        </div>
+        <div class="col-md-3">
+            <label asp-for="PrecioUnitario" class="form-label"></label>
+            <input asp-for="PrecioUnitario" class="form-control" />
+            <span asp-validation-for="PrecioUnitario" class="text-danger"></span>
+        </div>
+        <div class="col-md-3 form-check mt-4">
+            <input asp-for="RequiereReceta" class="form-check-input" />
+            <label asp-for="RequiereReceta" class="form-check-label"></label>
+        </div>
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+}

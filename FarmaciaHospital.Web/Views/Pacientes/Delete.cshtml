@@ -1,0 +1,23 @@
+@model FarmaciaHospital.Web.Models.Dto.PacienteDto
+@{
+    ViewData["Title"] = "Eliminar Paciente";
+}
+<div class="container mt-4">
+    <h2>Eliminar Paciente</h2>
+    <div class="alert alert-warning">¿Está seguro que desea eliminar este paciente?</div>
+    <dl class="row">
+        <dt class="col-sm-3">N° Historia Clínica</dt>
+        <dd class="col-sm-9">@Model.NroHistoriaClinica</dd>
+        <dt class="col-sm-3">Nombres</dt>
+        <dd class="col-sm-9">@Model.Nombres</dd>
+        <dt class="col-sm-3">Apellidos</dt>
+        <dd class="col-sm-9">@Model.Apellidos</dd>
+        <dt class="col-sm-3">Tipo Seguro</dt>
+        <dd class="col-sm-9">@Model.TipoSeguro</dd>
+    </dl>
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="PacienteId" />
+        <button type="submit" class="btn btn-danger">Eliminar</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>

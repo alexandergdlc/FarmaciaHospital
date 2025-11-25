@@ -1,0 +1,38 @@
+@model FarmaciaHospital.Web.Models.Dto.PacienteDto
+@{
+    ViewData["Title"] = "Editar Paciente";
+}
+<div class="container mt-4">
+    <h2>Editar Paciente</h2>
+    <hr />
+    <form asp-action="Edit" method="post" class="row g-3">
+        <input type="hidden" asp-for="PacienteId" />
+        <div class="col-md-4">
+            <label asp-for="NroHistoriaClinica" class="form-label"></label>
+            <input asp-for="NroHistoriaClinica" class="form-control" readonly />
+            <span asp-validation-for="NroHistoriaClinica" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Nombres" class="form-label"></label>
+            <input asp-for="Nombres" class="form-control" />
+            <span asp-validation-for="Nombres" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Apellidos" class="form-label"></label>
+            <input asp-for="Apellidos" class="form-control" />
+            <span asp-validation-for="Apellidos" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="TipoSeguro" class="form-label"></label>
+            <input asp-for="TipoSeguro" class="form-control" />
+            <span asp-validation-for="TipoSeguro" class="text-danger"></span>
+        </div>
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+}
